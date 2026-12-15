@@ -18,3 +18,9 @@ overrides:
   'fast-uri@3': 3.1.9
   'ip-address@10': 10.7.5
   'qs@6': 6.17.0
+  # December 2026 advisories: fixed releases within each parent's supported range.
+  '@modelcontextprotocol/sdk>cross-spawn@>=7.0.0 <7.1.1': 7.1.1
+  '@modelcontextprotocol/sdk>hono@<4.13.16': 4.13.16
+  '@modelcontextprotocol/sdk>@hono/node-server@>=2.0.0 <2.1.6': 2.1.6
+  '@vitest/browser>ws@>=8.0.0 <8.23.0': 8.23.0
+  '@tailwindcss/node>source-map-js@>=1.0.0 <1.2.2': 1.2.2

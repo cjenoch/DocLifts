@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { requestId as newRequestId } from '$lib/request-id';
+	import { requestId as newRequestId } from '#lib/request-id.ts';
 	import { enhance } from '$app/forms';
 	import { onMount, tick, untrack } from 'svelte';
-	import { WorkoutLayoutPreferences } from '$lib/workout-layout.svelte';
-	import WorkoutControls from '$lib/WorkoutControls.svelte';
-	import RestTimer from '$lib/RestTimer.svelte';
+	import { WorkoutLayoutPreferences } from '#lib/workout-layout.svelte.ts';
+	import WorkoutControls from '#lib/WorkoutControls.svelte';
+	import RestTimer from '#lib/RestTimer.svelte';
 	import type { ActionData, PageData } from './$types';
 	import SetRow from './SetRow.svelte';
 	import ExerciseMenu from './ExerciseMenu.svelte';
@@ -12,12 +12,12 @@
 	import WorkoutPhotoUpload from './WorkoutPhotoUpload.svelte';
 	import { WorkoutPhotos } from './workout-photos.svelte';
 	import { WorkoutEdits } from './workout-edits.svelte';
-	import AddSheet from '$lib/AddSheet.svelte';
-	import { FREE_TYPES, pickerUi } from '$lib/picker-ui';
-	import TrashAction from '$lib/TrashAction.svelte';
-	import { workoutUi } from '$lib/workout-ui';
-	import { isCompleted, isTouched } from '$lib/workout-state';
-	import { displayZone } from '$lib/local-day';
+	import AddSheet from '#lib/AddSheet.svelte';
+	import { FREE_TYPES, pickerUi } from '#lib/picker-ui.ts';
+	import TrashAction from '#lib/TrashAction.svelte';
+	import { workoutUi } from '#lib/workout-ui.ts';
+	import { isCompleted, isTouched } from '#lib/workout-state.ts';
+	import { displayZone } from '#lib/local-day.ts';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	let dirtyIds = $state<string[]>([]);
 	let appending = $state<string | null>(null);

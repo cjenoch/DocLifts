@@ -35,7 +35,7 @@ import {
 	testDatabaseUrl,
 	type TestServer,
 	type TestDb
-} from '$lib/server/test-auth-helpers';
+} from '#lib/server/test-auth-helpers.ts';
 
 /** Postgres's tag for this server's connections, so we count only its pool. */
 const APP_NAME = 'doclifts-e2e-graceful-shutdown';

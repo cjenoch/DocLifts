@@ -1,10 +1,10 @@
 <script lang="ts">
 	import './layout.css';
-	import BuildVersion from '$lib/BuildVersion.svelte';
-	import AppUpdate from '$lib/AppUpdate.svelte';
+	import BuildVersion from '#lib/BuildVersion.svelte';
+	import AppUpdate from '#lib/AppUpdate.svelte';
 	import { page } from '$app/state';
 	import { invalidateAll } from '$app/navigation';
-	import { accountInitial, activeTab, appShell } from '$lib/app-shell';
+	import { accountInitial, activeTab, appShell } from '#lib/app-shell.ts';
 	// Icons and the manifest are served from static/, not imported: Vite
 	// inlines small imported assets as data: URIs, which the CSP's img-src
 	// 'self' blocks (e2e finding, 2026-09-29).

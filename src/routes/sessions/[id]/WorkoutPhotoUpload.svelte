@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import PhotoNotice from '$lib/PhotoNotice.svelte';
-	import { workoutUi } from '$lib/workout-ui';
+	import PhotoNotice from '#lib/PhotoNotice.svelte';
+	import { workoutUi } from '#lib/workout-ui.ts';
 	import type { WorkoutPhotos } from './workout-photos.svelte';
 	let { photos, accepted }: { photos: WorkoutPhotos; accepted: boolean } = $props();
 	let photoForm: HTMLFormElement | undefined = $state();

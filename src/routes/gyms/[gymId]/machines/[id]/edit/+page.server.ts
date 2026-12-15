@@ -1,7 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { ZodError } from 'zod';
-import { db } from '$lib/server/db';
-import { loadMachine, MachineInputError, updateMachine } from '$lib/server/machines';
+import { db } from '#lib/server/db/index.ts';
+import { loadMachine, MachineInputError, updateMachine } from '#lib/server/machines.ts';
 import {
 	applyStandardStack,
 	changeMachineModel,
@@ -13,9 +13,9 @@ import {
 	replaceMachine,
 	undoableMergeInto,
 	undoMerge
-} from '$lib/server/machine-admin';
-import { modelChoices } from '$lib/server/catalog';
-import { requireUser } from '$lib/server/request-user';
+} from '#lib/server/machine-admin.ts';
+import { modelChoices } from '#lib/server/catalog.ts';
+import { requireUser } from '#lib/server/request-user.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /** Search results shown under "Change model": enough to find one, no more. */

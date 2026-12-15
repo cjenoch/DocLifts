@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import SetRow from './SetRow.svelte';
-import { workoutUi as ui } from '$lib/workout-ui';
+import { workoutUi as ui } from '#lib/workout-ui.ts';
 
 const baseSet = {
 	id: 'set-1',

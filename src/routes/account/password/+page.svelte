@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ActionData, PageData } from './$types';
-	import PasswordInput from '$lib/PasswordInput.svelte';
+	import PasswordInput from '#lib/PasswordInput.svelte';
 
 	let { form, data }: { form: ActionData; data: PageData } = $props();
 </script>

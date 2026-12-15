@@ -1,7 +1,7 @@
 import { eq, and, ne } from 'drizzle-orm';
 import { photoNoticeAcknowledgements } from './db/schema';
 import type { Database } from './progression';
-import { PHOTO_NOTICE_VERSION, PHOTO_NOTICE_REQUIRED } from '$lib/photo-privacy';
+import { PHOTO_NOTICE_VERSION, PHOTO_NOTICE_REQUIRED } from '#lib/photo-privacy.ts';
 
 export async function hasPhotoNotice(db: Database, userId: string): Promise<boolean> {
 	const [row] = await db

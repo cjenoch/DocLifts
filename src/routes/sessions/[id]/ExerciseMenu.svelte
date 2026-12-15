@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { workoutUi } from '$lib/workout-ui';
+	import { workoutUi } from '#lib/workout-ui.ts';
 	import type { WorkoutEdits } from './workout-edits.svelte';
-	import { isTouched } from '$lib/workout-state';
+	import { isTouched } from '#lib/workout-state.ts';
 	import type { PageData } from './$types';
 	let {
 		group,

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageData, ActionData } from './$types';
-	import { pageTitle } from '$lib/app-shell';
+	import { pageTitle } from '#lib/app-shell.ts';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 </script>
 

@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import { Readable } from 'node:stream';
-import { db } from '$lib/server/db';
-import { requireUser } from '$lib/server/request-user';
-import { readOwnPhoto } from '$lib/server/photos';
-import { photoStore } from '$lib/server/photos/store';
+import { db } from '#lib/server/db/index.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { readOwnPhoto } from '#lib/server/photos/index.ts';
+import { photoStore } from '#lib/server/photos/store.ts';
 import type { RequestHandler } from './$types';
 
 /**

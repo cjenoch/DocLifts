@@ -6,11 +6,11 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { setupTestDb, resetTestDb, withTwoUsers, type TestDb } from '$lib/server/test-db';
+import { setupTestDb, resetTestDb, withTwoUsers, type TestDb } from '#lib/server/test-db.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -22,8 +22,8 @@ vi.mock('$lib/server/db', async () => {
 // The removal actions need a journal; this stands in for the broker. Everything
 // else in the module is real.
 const journal = vi.hoisted(() => ({ entries: [] as unknown[] }));
-vi.mock('$lib/server/privacy/ledger', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/server/privacy/ledger')>()),
+vi.mock('#lib/server/privacy/ledger.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/server/privacy/ledger.ts')>()),
 	durableLedger: () => ({
 		append: async (entry: unknown) => {
 			journal.entries.push(entry);
@@ -34,8 +34,8 @@ vi.mock('$lib/server/privacy/ledger', async (importOriginal) => ({
 // The model, for the retry tests: a mock behind the real `complete()`. Unset,
 // the real `complete()` runs with no LLM configured, as before.
 const llm = vi.hoisted(() => ({ complete: null as CompleteFn | null }));
-vi.mock('$lib/server/llm', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/server/llm')>();
+vi.mock('#lib/server/llm/index.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/server/llm/index.ts')>();
 	return {
 		...actual,
 		complete: ((...args: Parameters<CompleteFn>) =>
@@ -44,16 +44,24 @@ vi.mock('$lib/server/llm', async (importOriginal) => {
 });
 
 import { actions, load } from './+page.server';
-import type { CompleteFn } from '$lib/server/llm';
-import { scriptedModel, testComplete } from '$lib/server/llm/test-models';
-import { photoRemovalUi, removalStatusLine, type StoredRemovalState } from '$lib/photo-removal-ui';
+import type { CompleteFn } from '#lib/server/llm/index.ts';
+import { scriptedModel, testComplete } from '#lib/server/llm/test-models.ts';
+import {
+	photoRemovalUi,
+	removalStatusLine,
+	type StoredRemovalState
+} from '#lib/photo-removal-ui.ts';
 import { GET } from '../image/+server';
-import * as s from '$lib/server/db/schema';
-import { subjectHash } from '$lib/server/privacy/ledger';
-import { deletionJobState } from '$lib/server/privacy/lifecycle';
-import { MemoryPhotoStore, setPhotoStoreForTests } from '$lib/server/photos/store';
-import { uploadPhoto } from '$lib/server/photos';
-import { CountingPhotoStore, FIXTURE_CANDIDATE, smallPng } from '$lib/server/photos/test-fixtures';
+import * as s from '#lib/server/db/schema.ts';
+import { subjectHash } from '#lib/server/privacy/ledger.ts';
+import { deletionJobState } from '#lib/server/privacy/lifecycle.ts';
+import { MemoryPhotoStore, setPhotoStoreForTests } from '#lib/server/photos/store.ts';
+import { uploadPhoto } from '#lib/server/photos/index.ts';
+import {
+	CountingPhotoStore,
+	FIXTURE_CANDIDATE,
+	smallPng
+} from '#lib/server/photos/test-fixtures.ts';
 
 let harness: Awaited<ReturnType<typeof setupTestDb>>;
 let store: MemoryPhotoStore;

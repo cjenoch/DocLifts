@@ -1,11 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { requireUser } from '$lib/server/request-user';
+import { db } from '#lib/server/db/index.ts';
+import { requireUser } from '#lib/server/request-user.ts';
 import {
 	openQuickSessionId,
 	quickStartChoices,
 	startQuickSessionFromForm
-} from '$lib/server/quick-workouts';
+} from '#lib/server/quick-workouts.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // The gym step before a quick workout opens (0.5.1). An open quick workout

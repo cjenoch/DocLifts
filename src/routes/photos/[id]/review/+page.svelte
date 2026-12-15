@@ -4,11 +4,11 @@
 		LOADING_TYPE_LABELS,
 		confidenceBadge,
 		defaultMachineLabel
-	} from '$lib/catalog-labels';
+	} from '#lib/catalog-labels.ts';
 	import type { ActionData, PageData } from './$types';
-	import { pageTitle } from '$lib/app-shell';
-	import { removalStatusLine } from '$lib/photo-removal-ui';
-	import { workoutUi } from '$lib/workout-ui';
+	import { pageTitle } from '#lib/app-shell.ts';
+	import { removalStatusLine } from '#lib/photo-removal-ui.ts';
+	import { workoutUi } from '#lib/workout-ui.ts';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	/** Below this, a field is marked for the user to check against the photo. */

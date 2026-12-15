@@ -11,10 +11,10 @@ import {
 	signInAs,
 	startTestServer,
 	TEST_PASSWORD
-} from '$lib/server/test-auth-helpers';
-import * as s from '$lib/server/db/schema';
-import { startTestLedger } from '$lib/server/privacy/test-ledger';
-import { readLedger } from '$lib/server/privacy/ledger';
+} from '#lib/server/test-auth-helpers.ts';
+import * as s from '#lib/server/db/schema.ts';
+import { startTestLedger } from '#lib/server/privacy/test-ledger.ts';
+import { readLedger } from '#lib/server/privacy/ledger.ts';
 
 const { run, executablePath } = browserSuite();
 run('account removal from its visible phone controls', () => {

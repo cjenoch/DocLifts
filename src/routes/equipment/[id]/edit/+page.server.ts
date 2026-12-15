@@ -1,8 +1,8 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { ZodError } from 'zod';
-import { db } from '$lib/server/db';
-import { copyModelForUser, loadModel, updateOwnedModel } from '$lib/server/catalog';
-import { requireUser } from '$lib/server/request-user';
+import { db } from '#lib/server/db/index.ts';
+import { copyModelForUser, loadModel, updateOwnedModel } from '#lib/server/catalog.ts';
+import { requireUser } from '#lib/server/request-user.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // Your own model: an edit form. A global (catalog) model: not editable in

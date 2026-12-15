@@ -1,10 +1,10 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { parseSetCookieHeader, toCookieOptions } from 'better-auth/cookies';
 import { z } from 'zod';
-import { auth } from '$lib/server/auth';
-import { changePasswordViaHandler } from '$lib/server/auth-proxy';
-import { errorCodeFrom } from '$lib/server/login-attempt-log';
-import { requireUser } from '$lib/server/request-user';
+import { auth } from '#lib/server/auth.ts';
+import { changePasswordViaHandler } from '#lib/server/auth-proxy.ts';
+import { errorCodeFrom } from '#lib/server/login-attempt-log.ts';
+import { requireUser } from '#lib/server/request-user.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**

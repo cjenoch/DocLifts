@@ -1,18 +1,18 @@
-import { hasPhotoNotice } from '$lib/server/photo-privacy';
-import { photoNoticeAction } from '$lib/server/photo-privacy-action';
-import { PHOTO_NOTICE_REQUIRED } from '$lib/photo-privacy';
+import { hasPhotoNotice } from '#lib/server/photo-privacy.ts';
+import { photoNoticeAction } from '#lib/server/photo-privacy-action.ts';
+import { PHOTO_NOTICE_REQUIRED } from '#lib/photo-privacy.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { and, desc, eq, inArray } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { equipmentPhotos } from '$lib/server/db/schema';
-import { requireUser } from '$lib/server/request-user';
-import { ownGym, PhotoLimitError, uploadPhoto } from '$lib/server/photos';
-import { analyzePhoto } from '$lib/server/photos/analyze';
-import { photoFailure } from '$lib/server/photos/http';
-import { resolvePhotoLimits } from '$lib/server/photos/config';
-import { photoStore } from '$lib/server/photos/store';
-import { clientMeasurement, logUpload, type UploadLogLine } from '$lib/server/photos/upload-log';
-import { emptyTimings, msSince } from '$lib/server/photos/timings';
+import { db } from '#lib/server/db/index.ts';
+import { equipmentPhotos } from '#lib/server/db/schema.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { ownGym, PhotoLimitError, uploadPhoto } from '#lib/server/photos/index.ts';
+import { analyzePhoto } from '#lib/server/photos/analyze.ts';
+import { photoFailure } from '#lib/server/photos/http.ts';
+import { resolvePhotoLimits } from '#lib/server/photos/config.ts';
+import { photoStore } from '#lib/server/photos/store.ts';
+import { clientMeasurement, logUpload, type UploadLogLine } from '#lib/server/photos/upload-log.ts';
+import { emptyTimings, msSince } from '#lib/server/photos/timings.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // The gym must be the caller's: another user's gym is a 404, identical to an

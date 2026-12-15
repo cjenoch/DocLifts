@@ -1,3 +1,4 @@
+import kitConfig from './kit.config.js';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { loadEnv } from 'vite';
@@ -64,7 +65,7 @@ if (process.env.VITEST) {
 }
 
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit()],
+	plugins: [tailwindcss(), sveltekit(kitConfig)],
 	server: {
 		// Allow Tailscale MagicDNS + Serve hostnames (and any other tailnet
 		// hostname under .ts.net) to hit the dev server.

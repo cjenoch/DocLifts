@@ -1,7 +1,9 @@
 {
-	"extends": "./.svelte-kit/tsconfig.json",
+	"extends": "$app/tsconfig",
+	"include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte", "*.ts", "*.js"],
 	"compilerOptions": {
-		"rewriteRelativeImportExtensions": true,
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
 		"allowJs": true,
 		"checkJs": true,
 		"esModuleInterop": true,

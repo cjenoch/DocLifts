@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db';
-import { userTimeZone } from '$lib/server/user-time-zone';
+import { db } from '#lib/server/db/index.ts';
+import { userTimeZone } from '#lib/server/user-time-zone.ts';
 
 /**
  * Supplies page data only. The auth GUARD is in src/hooks.server.ts `handle`,

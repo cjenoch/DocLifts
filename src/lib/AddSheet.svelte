@@ -11,7 +11,7 @@
 	 */
 	import { enhance } from '$app/forms';
 	import { onMount, tick, untrack } from 'svelte';
-	import { requestId as newRequestId } from '$lib/request-id';
+	import { requestId as newRequestId } from '#lib/request-id.ts';
 	import {
 		BODY_REGIONS,
 		FREE_TYPES,
@@ -21,9 +21,9 @@
 		equipmentLabel,
 		lowerBodyRegion,
 		pickerUi as ui
-	} from '$lib/picker-ui';
-	import type { PickerData, PickerExercise, PickerMachine } from '$lib/server/picker';
-	import { workoutUi } from '$lib/workout-ui';
+	} from '#lib/picker-ui.ts';
+	import type { PickerData, PickerExercise, PickerMachine } from '#lib/server/picker.ts';
+	import { workoutUi } from '#lib/workout-ui.ts';
 
 	let {
 		picker,

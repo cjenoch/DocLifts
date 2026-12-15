@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import WorkoutPhotoBlock from './WorkoutPhotoBlock.svelte';
-import { workoutUi as ui } from '$lib/workout-ui';
+import { workoutUi as ui } from '#lib/workout-ui.ts';
 
 const photoId = '00000000-0000-4000-8000-0000000000aa';
 

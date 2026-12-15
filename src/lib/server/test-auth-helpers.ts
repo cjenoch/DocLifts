@@ -29,8 +29,8 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { appendFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { expect, inject } from 'vitest';
-import { setupTestDb, resetTestDb } from '$lib/server/test-db';
-import { createUser } from '$lib/server/users';
+import { setupTestDb, resetTestDb } from '#lib/server/test-db.ts';
+import { createUser } from '#lib/server/users.ts';
 import { auth } from './auth';
 
 export const BUILD_ENTRY = 'build/index.js';

@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db';
-import { importedWorkoutsForOwner } from '$lib/server/history';
-import { requireUser } from '$lib/server/request-user';
+import { db } from '#lib/server/db/index.ts';
+import { importedWorkoutsForOwner } from '#lib/server/history.ts';
+import { requireUser } from '#lib/server/request-user.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

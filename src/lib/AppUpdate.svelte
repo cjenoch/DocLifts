@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { version } from '$app/environment';
+	import { version } from '$app/env';
 	import { page, updated } from '$app/state';
 	let foundUpdate = $state(false);
 	let checking = $state(false),

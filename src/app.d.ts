@@ -1,4 +1,4 @@
-import type { Auth } from '$lib/server/auth';
+import type { Auth } from '#lib/server/auth.ts';
 
 /**
  * Resolved once per request in hooks.server.ts. `null` when the request is

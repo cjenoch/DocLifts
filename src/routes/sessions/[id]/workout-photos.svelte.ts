@@ -1,8 +1,8 @@
 import { onMount } from 'svelte';
-import { requestId as newRequestId } from '$lib/request-id';
-import { photoClientSettings, resizeForUpload } from '$lib/photo-client';
-import { workoutUi } from '$lib/workout-ui';
-import type { SubmitFunction } from '@sveltejs/kit';
+import { requestId as newRequestId } from '#lib/request-id.ts';
+import { photoClientSettings, resizeForUpload } from '#lib/photo-client.ts';
+import { workoutUi } from '#lib/workout-ui.ts';
+import type { SubmitFunction } from '$app/forms';
 /** One instance per workout page, retained while server data is invalidated. */
 export class WorkoutPhotos {
 	autoRead = $state<string[]>([]);

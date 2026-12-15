@@ -1,11 +1,11 @@
 import { verifyOAuthQueryParams } from '@better-auth/oauth-provider';
-import { auth } from '$lib/server/auth';
-import { db } from '$lib/server/db';
-import { oauthClient } from '$lib/server/db/auth-schema';
+import { auth } from '#lib/server/auth.ts';
+import { db } from '#lib/server/db/index.ts';
+import { oauthClient } from '#lib/server/db/auth-schema.ts';
 import { eq } from 'drizzle-orm';
 import { error } from '@sveltejs/kit';
-import { requireUser } from '$lib/server/request-user';
-import { MCP_SCOPES, MCP_SCOPE_LABELS, mcpResource } from '$lib/server/mcp/config';
+import { requireUser } from '#lib/server/request-user.ts';
+import { MCP_SCOPES, MCP_SCOPE_LABELS, mcpResource } from '#lib/server/mcp/config.ts';
 import type { Actions, PageServerLoad } from './$types';
 async function consentRequest(url: URL) {
 	const signed = url.search.slice(1);

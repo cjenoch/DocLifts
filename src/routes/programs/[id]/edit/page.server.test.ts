@@ -1,12 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { isHttpError } from '@sveltejs/kit';
-import { createTestUser, setupTestDb, resetTestDb, type TestDb } from '$lib/server/test-db';
+import { createTestUser, setupTestDb, resetTestDb, type TestDb } from '#lib/server/test-db.ts';
 import { load } from './+page.server';
 import type { PageServerLoad } from './$types';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db/index.ts', () => ({
 	get db() {
 		return testDb.db;
 	}
@@ -63,7 +63,7 @@ it('keeps malformed program identifiers as HTTP 400', async () => {
 
 it('returns HTTP 404 for a system program, which has no editor', async () => {
 	// 0.5.1: the quick-workout program is never edited.
-	const { ensureQuickProgram } = await import('$lib/server/quick-workouts');
+	const { ensureQuickProgram } = await import('#lib/server/quick-workouts.ts');
 	const { programId } = await ensureQuickProgram(harness.db, userId);
 	const result = await Promise.resolve(load(event(programId))).catch((cause: unknown) => cause);
 	expect(isHttpError(result, 404)).toBe(true);
@@ -72,8 +72,8 @@ it('returns HTTP 404 for a system program, which has no editor', async () => {
 it('redirects the editor of a retired version to its read-only page', async () => {
 	// Owner decision 2026-11-08: a retired version's editor never opens, so it
 	// cannot open and then fail on save with "Program is inactive".
-	const s = await import('$lib/server/db/schema');
-	const { duplicateProgramForEditInTransaction } = await import('$lib/server/programs');
+	const s = await import('#lib/server/db/schema.ts');
+	const { duplicateProgramForEditInTransaction } = await import('#lib/server/programs.ts');
 	const [program] = await harness.db.insert(s.programs).values({ name: 'P', userId }).returning();
 	// Positive first: the active version's editor opens.
 	expect(await load(event(program.id))).toMatchObject({ sourceProgramId: program.id });

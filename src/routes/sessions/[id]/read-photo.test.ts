@@ -11,12 +11,12 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { asc, eq } from 'drizzle-orm';
-import { createTestUser, setupTestDb, resetTestDb, type TestDb } from '$lib/server/test-db';
-import type { CompleteFn } from '$lib/server/llm';
+import { createTestUser, setupTestDb, resetTestDb, type TestDb } from '#lib/server/test-db.ts';
+import type { CompleteFn } from '#lib/server/llm/index.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -25,8 +25,8 @@ vi.mock('$lib/server/db', async () => {
 	};
 });
 const llm = vi.hoisted(() => ({ complete: null as CompleteFn | null }));
-vi.mock('$lib/server/llm', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/server/llm')>();
+vi.mock('#lib/server/llm/index.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/server/llm/index.ts')>();
 	return {
 		...actual,
 		complete: ((...args: Parameters<CompleteFn>) =>
@@ -35,14 +35,18 @@ vi.mock('$lib/server/llm', async (importOriginal) => {
 });
 
 import { actions, load } from './+page.server';
-import * as s from '$lib/server/db/schema';
-import { createGym } from '$lib/server/machines';
-import { startQuickSession } from '$lib/server/quick-workouts';
-import { openPhotoBlock } from '$lib/server/photo-workout';
-import { uploadPhoto } from '$lib/server/photos';
-import { setPhotoStoreForTests } from '$lib/server/photos/store';
-import { CountingPhotoStore, FIXTURE_CANDIDATE, smallPng } from '$lib/server/photos/test-fixtures';
-import { cappedComplete, scriptedModel, testComplete } from '$lib/server/llm/test-models';
+import * as s from '#lib/server/db/schema.ts';
+import { createGym } from '#lib/server/machines.ts';
+import { startQuickSession } from '#lib/server/quick-workouts.ts';
+import { openPhotoBlock } from '#lib/server/photo-workout.ts';
+import { uploadPhoto } from '#lib/server/photos/index.ts';
+import { setPhotoStoreForTests } from '#lib/server/photos/store.ts';
+import {
+	CountingPhotoStore,
+	FIXTURE_CANDIDATE,
+	smallPng
+} from '#lib/server/photos/test-fixtures.ts';
+import { cappedComplete, scriptedModel, testComplete } from '#lib/server/llm/test-models.ts';
 
 let harness: Awaited<ReturnType<typeof setupTestDb>>;
 let store: CountingPhotoStore;

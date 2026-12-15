@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { version } from '$app/environment';
-	import { release } from '$lib/release';
+	import { version } from '$app/env';
+	import { release } from '#lib/release.ts';
 </script>
 
 <span

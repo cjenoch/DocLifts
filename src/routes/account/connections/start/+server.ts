@@ -1,7 +1,7 @@
 import { verifyOAuthQueryParams } from '@better-auth/oauth-provider';
-import { auth } from '$lib/server/auth';
+import { auth } from '#lib/server/auth.ts';
 import { error, redirect } from '@sveltejs/kit';
-import { isSafeNext } from '$lib/server/request-user';
+import { isSafeNext } from '#lib/server/request-user.ts';
 import type { RequestHandler } from './$types';
 /** Public OAuth continuation, not a data route. Validate before redirecting to login. */
 export const GET: RequestHandler = async ({ url, request }) => {

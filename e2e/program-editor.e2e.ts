@@ -9,15 +9,15 @@ import { browserSuite, authenticatedPage, violations } from './browser';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { chromium, type Browser, type Page } from 'playwright';
 import { asc, eq } from 'drizzle-orm';
-import { setupTestDb } from '$lib/server/test-db';
+import { setupTestDb } from '#lib/server/test-db.ts';
 import {
 	freshTestDb,
 	seedTestUser,
 	signInAs,
 	startTestServer
-} from '$lib/server/test-auth-helpers';
-import * as s from '$lib/server/db/schema';
-import { editorUi as ui } from '$lib/editor-ui';
+} from '#lib/server/test-auth-helpers.ts';
+import * as s from '#lib/server/db/schema.ts';
+import { editorUi as ui } from '#lib/editor-ui.ts';
 
 const { run, executablePath } = browserSuite();
 

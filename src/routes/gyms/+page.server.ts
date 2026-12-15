@@ -1,17 +1,22 @@
 import { fail } from '@sveltejs/kit';
 import { ZodError } from 'zod';
-import { db } from '$lib/server/db';
-import { createGym, createMachine, machineChoices, MachineInputError } from '$lib/server/machines';
+import { db } from '#lib/server/db/index.ts';
+import {
+	createGym,
+	createMachine,
+	machineChoices,
+	MachineInputError
+} from '#lib/server/machines.ts';
 import {
 	archivedRows,
 	gymRemovalPlan,
 	removeGym,
 	restoreGym,
 	restoreMachine
-} from '$lib/server/machine-admin';
-import { requireUser } from '$lib/server/request-user';
-import { modelChoices, parsePickerParams } from '$lib/server/catalog';
-import { photoIdsByMachine } from '$lib/server/photos';
+} from '#lib/server/machine-admin.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { modelChoices, parsePickerParams } from '#lib/server/catalog.ts';
+import { photoIdsByMachine } from '#lib/server/photos/index.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // The model list is narrowed server-side by GET parameters (`gym`, `q`,

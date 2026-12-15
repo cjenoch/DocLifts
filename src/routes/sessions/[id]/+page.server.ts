@@ -1,6 +1,6 @@
-import { hasPhotoNotice } from '$lib/server/photo-privacy';
-import { photoNoticeAction } from '$lib/server/photo-privacy-action';
-import { PHOTO_NOTICE_REQUIRED } from '$lib/photo-privacy';
+import { hasPhotoNotice } from '#lib/server/photo-privacy.ts';
+import { photoNoticeAction } from '#lib/server/photo-privacy-action.ts';
+import { PHOTO_NOTICE_REQUIRED } from '#lib/photo-privacy.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { asc, eq, sql } from 'drizzle-orm';
 import {
@@ -11,8 +11,8 @@ import {
 	sessions,
 	sessionExercises,
 	sets
-} from '$lib/server/db';
-import { getLastCompletedSet, historyIdentity, type HistoryRow } from '$lib/server/progression';
+} from '#lib/server/db/index.ts';
+import { getLastCompletedSet, historyIdentity, type HistoryRow } from '#lib/server/progression.ts';
 import {
 	endSession,
 	loadSession,
@@ -20,16 +20,16 @@ import {
 	loadSessionSets,
 	softDeleteEndedSession,
 	updateSetInSession
-} from '$lib/server/sessions';
+} from '#lib/server/sessions.ts';
 import { z } from 'zod';
 import {
 	addSessionExercise,
 	bindSessionMachine,
 	createMachine,
 	MachineInputError
-} from '$lib/server/machines';
+} from '#lib/server/machines.ts';
 import type { Actions, PageServerLoad } from './$types';
-import { appendWorkoutSet, removeEmptyLastSet } from '$lib/server/workout-sets';
+import { appendWorkoutSet, removeEmptyLastSet } from '#lib/server/workout-sets.ts';
 import {
 	applyProgramSwaps,
 	moveSessionExercise,
@@ -37,10 +37,10 @@ import {
 	skipRestOfExercise,
 	swapSessionExercise,
 	WorkoutEditError
-} from '$lib/server/live-edit';
-import { requireUser } from '$lib/server/request-user';
-import { programsToAddTo } from '$lib/server/workout-to-program';
-import { pickerData } from '$lib/server/picker';
+} from '#lib/server/live-edit.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { programsToAddTo } from '#lib/server/workout-to-program.ts';
+import { pickerData } from '#lib/server/picker.ts';
 import {
 	autoIdentifyRepeatVisit,
 	identifySessionExercise,
@@ -48,16 +48,16 @@ import {
 	openPhotoBlock,
 	photoBlocksForSession,
 	undoPhotoIdentify
-} from '$lib/server/photo-workout';
-import { isUuid, PhotoLimitError, uploadPhoto } from '$lib/server/photos';
-import { analyzePhoto } from '$lib/server/photos/analyze';
-import { photoFailure } from '$lib/server/photos/http';
-import { resolvePhotoLimits } from '$lib/server/photos/config';
-import { photoStore } from '$lib/server/photos/store';
-import { clientMeasurement, logUpload, type UploadLogLine } from '$lib/server/photos/upload-log';
-import { emptyTimings, msSince } from '$lib/server/photos/timings';
-import { workoutMachinePhotos } from '$lib/server/workout-photos';
-import { sessionPhase, workoutCapabilities } from '$lib/workout-state';
+} from '#lib/server/photo-workout.ts';
+import { isUuid, PhotoLimitError, uploadPhoto } from '#lib/server/photos/index.ts';
+import { analyzePhoto } from '#lib/server/photos/analyze.ts';
+import { photoFailure } from '#lib/server/photos/http.ts';
+import { resolvePhotoLimits } from '#lib/server/photos/config.ts';
+import { photoStore } from '#lib/server/photos/store.ts';
+import { clientMeasurement, logUpload, type UploadLogLine } from '#lib/server/photos/upload-log.ts';
+import { emptyTimings, msSince } from '#lib/server/photos/timings.ts';
+import { workoutMachinePhotos } from '#lib/server/workout-photos.ts';
+import { sessionPhase, workoutCapabilities } from '#lib/workout-state.ts';
 
 const uuidParamSchema = z.string().uuid();
 

@@ -1,38 +1,38 @@
-import { deletionEnabled, durableLedger } from '$lib/server/privacy/ledger';
+import { deletionEnabled, durableLedger } from '#lib/server/privacy/ledger.ts';
 import {
 	deletionJobState,
 	requestPhotoDeletion,
 	runDeletion,
 	type DeletionRunState
-} from '$lib/server/privacy/lifecycle';
+} from '#lib/server/privacy/lifecycle.ts';
 import {
 	photoRemovalUi,
 	removalOutcomeMessage,
 	type StoredRemovalState
-} from '$lib/photo-removal-ui';
-import { privacyDeletions, photoObjects, llmCalls } from '$lib/server/db';
-import { isTransientErrorCode } from '$lib/server/llm';
-import { subjectHash } from '$lib/server/privacy/ledger';
+} from '#lib/photo-removal-ui.ts';
+import { privacyDeletions, photoObjects, llmCalls } from '#lib/server/db/index.ts';
+import { isTransientErrorCode } from '#lib/server/llm/index.ts';
+import { subjectHash } from '#lib/server/privacy/ledger.ts';
 import { and, eq } from 'drizzle-orm';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { ZodError } from 'zod';
-import { db } from '$lib/server/db';
-import { requireUser } from '$lib/server/request-user';
-import { loadOwnPhoto, ownGym, PhotoLimitError } from '$lib/server/photos';
-import { analyzePhoto, parseCandidate } from '$lib/server/photos/analyze';
-import { matchCandidate } from '$lib/server/photos/match';
+import { db } from '#lib/server/db/index.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { loadOwnPhoto, ownGym, PhotoLimitError } from '#lib/server/photos/index.ts';
+import { analyzePhoto, parseCandidate } from '#lib/server/photos/analyze.ts';
+import { matchCandidate } from '#lib/server/photos/match.ts';
 import {
 	CANDIDATE_LOADING_TYPES,
 	createModelFromPhoto,
 	discardPhoto,
 	linkPhoto
-} from '$lib/server/photos/confirm';
-import { photoFailure } from '$lib/server/photos/http';
-import { resolvePhotoLimits } from '$lib/server/photos/config';
-import { photoStore } from '$lib/server/photos/store';
-import { loadModel } from '$lib/server/catalog';
-import { MachineInputError } from '$lib/server/machines';
-import { identifySessionExercise, unidentifiedBlockOfPhoto } from '$lib/server/photo-workout';
+} from '#lib/server/photos/confirm.ts';
+import { photoFailure } from '#lib/server/photos/http.ts';
+import { resolvePhotoLimits } from '#lib/server/photos/config.ts';
+import { photoStore } from '#lib/server/photos/store.ts';
+import { loadModel } from '#lib/server/catalog.ts';
+import { MachineInputError } from '#lib/server/machines.ts';
+import { identifySessionExercise, unidentifiedBlockOfPhoto } from '#lib/server/photo-workout.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // The photo must be the caller's: another user's photo is a 404, identical to

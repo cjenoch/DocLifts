@@ -5,13 +5,13 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { and, eq } from 'drizzle-orm';
-import { setupTestDb, resetTestDb, withTwoUsers, type TestDb } from '$lib/server/test-db';
-import { importCatalog, mapCatalogCsv } from '$lib/server/catalog-import';
-import type { browseFacets, browseModels } from '$lib/server/catalog';
+import { setupTestDb, resetTestDb, withTwoUsers, type TestDb } from '#lib/server/test-db.ts';
+import { importCatalog, mapCatalogCsv } from '#lib/server/catalog-import.ts';
+import type { browseFacets, browseModels } from '#lib/server/catalog.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -22,7 +22,7 @@ vi.mock('$lib/server/db', async () => {
 
 import { load as browse } from './+page.server';
 import { load as detail, actions } from './[id]/+page.server';
-import * as s from '$lib/server/db/schema';
+import * as s from '#lib/server/db/schema.ts';
 
 const csv = readFileSync('data/catalog/equipment_models_seed_2026-09-30.csv', 'utf8');
 

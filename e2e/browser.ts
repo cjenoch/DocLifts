@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { describe } from 'vitest';
 import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright';
-import { BUILD_ENTRY } from '$lib/server/test-auth-helpers';
+import { BUILD_ENTRY } from '#lib/server/test-auth-helpers.ts';
 
 /** One prerequisite policy for every browser suite; CI must never silently skip. */
 export function browserSuite() {

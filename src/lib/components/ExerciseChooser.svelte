@@ -5,7 +5,7 @@
 	 * in this draft, and "Create" — the only place equipment type and lower
 	 * body are asked, because they matter only for a new exercise.
 	 */
-	import { editorUi as ui } from '$lib/editor-ui';
+	import { editorUi as ui } from '#lib/editor-ui.ts';
 
 	type LibraryExercise = { id: string; name: string; equipmentType: string; isLowerBody: boolean };
 	type NewExercise = { name: string; equipmentType: string; isLowerBody: boolean };

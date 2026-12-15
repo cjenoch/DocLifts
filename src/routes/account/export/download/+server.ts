@@ -1,18 +1,18 @@
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireUser } from '$lib/server/request-user';
-import { auth } from '$lib/server/auth';
-import { db } from '$lib/server/db';
-import { userTimeZone, zoneOrUtc } from '$lib/server/user-time-zone';
+import { requireUser } from '#lib/server/request-user.ts';
+import { auth } from '#lib/server/auth.ts';
+import { db } from '#lib/server/db/index.ts';
+import { userTimeZone, zoneOrUtc } from '#lib/server/user-time-zone.ts';
 import {
 	readAccountExport,
 	hasExportSession,
 	ExportAccessError,
 	ExportLimitError,
 	MAX_EXPORT_BYTES
-} from '$lib/server/exports/data';
-import { jsonArchive, spreadsheetArchive, strongCsv } from '$lib/server/exports/formats';
-import { enterExport } from '$lib/server/exports/admission';
+} from '#lib/server/exports/data.ts';
+import { jsonArchive, spreadsheetArchive, strongCsv } from '#lib/server/exports/formats.ts';
+import { enterExport } from '#lib/server/exports/admission.ts';
 import type { RequestHandler } from './$types';
 
 const formSchema = z

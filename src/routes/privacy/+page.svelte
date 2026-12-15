@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PHOTO_NOTICE_VERSION } from '$lib/photo-privacy';
+	import { PHOTO_NOTICE_VERSION } from '#lib/photo-privacy.ts';
 	import type { PageData } from './$types';
 	let { data }: { data: PageData } = $props();
 </script>

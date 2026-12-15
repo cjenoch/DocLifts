@@ -1,10 +1,15 @@
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { setupTestDb, resetTestDbWithUsers, withTwoUsers, type TestDb } from '$lib/server/test-db';
+import {
+	setupTestDb,
+	resetTestDbWithUsers,
+	withTwoUsers,
+	type TestDb
+} from '#lib/server/test-db.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -14,7 +19,7 @@ vi.mock('$lib/server/db', async () => {
 });
 
 import { POST } from './+server';
-import { authUsers } from '$lib/server/db/schema';
+import { authUsers } from '#lib/server/db/schema.ts';
 
 // How this is used on a phone: the root layout posts the browser's zone here
 // once, when it differs from the stored one. The CSRF rule for form-encoded

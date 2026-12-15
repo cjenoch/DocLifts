@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import PhotoNotice from '$lib/PhotoNotice.svelte';
-	import type { SubmitFunction } from '@sveltejs/kit';
-	import { photoClientSettings, resizeForUpload } from '$lib/photo-client';
+	import PhotoNotice from '#lib/PhotoNotice.svelte';
+	import type { SubmitFunction } from '$app/forms';
+	import { photoClientSettings, resizeForUpload } from '#lib/photo-client.ts';
 	import type { ActionData, PageData } from './$types';
-	import { pageTitle } from '$lib/app-shell';
+	import { pageTitle } from '#lib/app-shell.ts';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	/** null when idle; the button's label while a submit is under way. */
 	let stage: string | null = $state(null);

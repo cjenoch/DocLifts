@@ -7,9 +7,9 @@
 		defaultMachineLabel,
 		isHttpUrl,
 		resistanceLabel
-	} from '$lib/catalog-labels';
+	} from '#lib/catalog-labels.ts';
 	import type { ActionData, PageData } from './$types';
-	import { pageTitle } from '$lib/app-shell';
+	import { pageTitle } from '#lib/app-shell.ts';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	const m = $derived(data.model);
 	const badge = $derived(confidenceBadge(data.model, data.userId));

@@ -11,16 +11,16 @@ import { browserSuite, authenticatedPage, violations } from './browser';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { chromium, type Browser, type Page } from 'playwright';
 import { and, eq, isNotNull } from 'drizzle-orm';
-import { setupTestDb } from '$lib/server/test-db';
+import { setupTestDb } from '#lib/server/test-db.ts';
 import {
 	freshTestDb,
 	seedTestUser,
 	signInAs,
 	startTestServer
-} from '$lib/server/test-auth-helpers';
-import * as s from '$lib/server/db/schema';
-import { workoutUi } from '$lib/workout-ui';
-import { conventionLabel, pickerUi } from '$lib/picker-ui';
+} from '#lib/server/test-auth-helpers.ts';
+import * as s from '#lib/server/db/schema.ts';
+import { workoutUi } from '#lib/workout-ui.ts';
+import { conventionLabel, pickerUi } from '#lib/picker-ui.ts';
 
 const { run, executablePath } = browserSuite();
 

@@ -1,10 +1,10 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { randomUUID } from 'node:crypto';
-import { blankProgramDraft, MAX_PROGRAM_DRAFT_CHARS } from '$lib/program-draft';
-import { db } from '$lib/server/db';
-import { listProgramExercises, saveProgramDraft } from '$lib/server/program-builder';
-import { requireUser } from '$lib/server/request-user';
-import { programDraftFromWorkout, WorkoutNotFoundError } from '$lib/server/workout-to-program';
+import { blankProgramDraft, MAX_PROGRAM_DRAFT_CHARS } from '#lib/program-draft.ts';
+import { db } from '#lib/server/db/index.ts';
+import { listProgramExercises, saveProgramDraft } from '#lib/server/program-builder.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { programDraftFromWorkout, WorkoutNotFoundError } from '#lib/server/workout-to-program.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

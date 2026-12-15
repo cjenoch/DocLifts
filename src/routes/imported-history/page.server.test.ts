@@ -1,9 +1,14 @@
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
-import { setupTestDb, resetTestDbWithUsers, withTwoUsers, type TestDb } from '$lib/server/test-db';
+import {
+	setupTestDb,
+	resetTestDbWithUsers,
+	withTwoUsers,
+	type TestDb
+} from '#lib/server/test-db.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -13,7 +18,7 @@ vi.mock('$lib/server/db', async () => {
 });
 
 import { load } from './+page.server';
-import * as s from '$lib/server/db/schema';
+import * as s from '#lib/server/db/schema.ts';
 
 // Must match the module-private IMPORT_LIMIT in +page.server.ts (SvelteKit
 // forbids exporting extra names from +page.server modules).

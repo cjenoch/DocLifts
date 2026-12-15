@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { workoutUi as ui } from '$lib/workout-ui';
+	import { workoutUi as ui } from '#lib/workout-ui.ts';
 	let { sessionId, userId }: { sessionId: string; userId: string } = $props();
 	/** `setId`: the set whose save started this rest; absent for a rest started by hand. */
 	type Rest = { startedAt: number; seconds: number; setId?: string };

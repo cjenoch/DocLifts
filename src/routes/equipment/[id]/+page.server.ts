@@ -1,9 +1,9 @@
 import { error, fail } from '@sveltejs/kit';
 import { ZodError } from 'zod';
-import { db } from '$lib/server/db';
-import { gymsOf, instancesOfModel, loadModel } from '$lib/server/catalog';
-import { createMachine, MachineInputError } from '$lib/server/machines';
-import { requireUser } from '$lib/server/request-user';
+import { db } from '#lib/server/db/index.ts';
+import { gymsOf, instancesOfModel, loadModel } from '#lib/server/catalog.ts';
+import { createMachine, MachineInputError } from '#lib/server/machines.ts';
+import { requireUser } from '#lib/server/request-user.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // A global model is visible to everyone; another user's owned model is a 404,

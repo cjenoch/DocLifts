@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ActionData, PageData } from './$types';
-	import { workoutUi } from '$lib/workout-ui';
+	import { workoutUi } from '#lib/workout-ui.ts';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	let busy = $state(false);

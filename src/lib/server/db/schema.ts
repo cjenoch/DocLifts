@@ -41,7 +41,7 @@ import {
 	uniqueIndex,
 	uuid
 } from 'drizzle-orm/pg-core';
-import type { ImportedLine } from '$lib/imported-workout';
+import type { ImportedLine } from '#lib/imported-workout.ts';
 
 // Better Auth's four tables live in the `auth` Postgres schema (see
 // auth-schema.ts). Re-exported HERE, not from db/index.ts, because

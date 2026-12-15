@@ -1,15 +1,15 @@
 import { fail } from '@sveltejs/kit';
 import { ZodError } from 'zod';
-import { db } from '$lib/server/db';
-import { requireUser } from '$lib/server/request-user';
-import { MachineInputError } from '$lib/server/machines';
+import { db } from '#lib/server/db/index.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { MachineInputError } from '#lib/server/machines.ts';
 import {
 	exercisesForPage,
 	hideExercise,
 	renameExercise,
 	restoreExercise,
 	setExerciseRegion
-} from '$lib/server/exercise-admin';
+} from '#lib/server/exercise-admin.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /** The Exercises page (0.8.0, machines spec Part J): rename, region, hide. */

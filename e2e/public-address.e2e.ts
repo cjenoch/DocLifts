@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { resetTestDb, setupTestDb } from '$lib/server/test-db';
-import { seedTestUser, startTestServer, TEST_PASSWORD } from '$lib/server/test-auth-helpers';
+import { resetTestDb, setupTestDb } from '#lib/server/test-db.ts';
+import { seedTestUser, startTestServer, TEST_PASSWORD } from '#lib/server/test-auth-helpers.ts';
 
 const PUBLIC = 'https://doclifts.runthe.ai';
 const EMAIL = 'public-address@test.local';

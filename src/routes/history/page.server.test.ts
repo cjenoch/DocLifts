@@ -1,14 +1,19 @@
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
-import { setupTestDb, resetTestDbWithUsers, withTwoUsers, type TestDb } from '$lib/server/test-db';
-import { endSession, softDeleteEndedSession, startSessionForDay } from '$lib/server/sessions';
-import { ensureQuickProgram } from '$lib/server/quick-workouts';
-import { setUserTimeZone } from '$lib/server/user-time-zone';
+import {
+	setupTestDb,
+	resetTestDbWithUsers,
+	withTwoUsers,
+	type TestDb
+} from '#lib/server/test-db.ts';
+import { endSession, softDeleteEndedSession, startSessionForDay } from '#lib/server/sessions.ts';
+import { ensureQuickProgram } from '#lib/server/quick-workouts.ts';
+import { setUserTimeZone } from '#lib/server/user-time-zone.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -18,7 +23,7 @@ vi.mock('$lib/server/db', async () => {
 });
 
 import { actions, load } from './+page.server';
-import * as s from '$lib/server/db/schema';
+import * as s from '#lib/server/db/schema.ts';
 
 let harness: Awaited<ReturnType<typeof setupTestDb>>;
 let user: { id: string; label: string };

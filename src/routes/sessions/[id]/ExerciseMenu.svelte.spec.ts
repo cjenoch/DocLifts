@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import ExerciseMenu from './ExerciseMenu.svelte';
-import { workoutUi as ui } from '$lib/workout-ui';
+import { workoutUi as ui } from '#lib/workout-ui.ts';
 
 const emptySet = { executedLoad: null, executedReps: null, executedRir: null, notes: null };
 const loggedSet = { ...emptySet, executedLoad: 70, executedReps: 12 };

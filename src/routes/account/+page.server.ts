@@ -1,11 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
-import { requireUser } from '$lib/server/request-user';
-import { db } from '$lib/server/db';
-import { auth } from '$lib/server/auth';
-import { verifyPasswordViaHandler } from '$lib/server/auth-proxy';
-import { deletionEnabled, durableLedger } from '$lib/server/privacy/ledger';
-import { requestAccountDeletion } from '$lib/server/privacy/lifecycle';
+import { requireUser } from '#lib/server/request-user.ts';
+import { db } from '#lib/server/db/index.ts';
+import { auth } from '#lib/server/auth.ts';
+import { verifyPasswordViaHandler } from '#lib/server/auth-proxy.ts';
+import { deletionEnabled, durableLedger } from '#lib/server/privacy/ledger.ts';
+import { requestAccountDeletion } from '#lib/server/privacy/lifecycle.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => ({

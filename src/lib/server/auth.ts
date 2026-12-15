@@ -9,7 +9,7 @@
  * construction rather than by two copies that must be kept in sync.
  *
  * Do not move configuration back into this file. The reason it is a separate
- * module is that `$env/dynamic/private` and `$app/environment` do not resolve
+ * module is that `$env/dynamic/private` and `$app/env` do not resolve
  * outside SvelteKit's Vite pipeline; putting config here again is what made
  * `pnpm user:bootstrap` unrunnable.
  *
@@ -18,7 +18,7 @@
  * and `DrizzleAdapterConfig`, not from memory. See db/auth-schema.ts for the
  * table-naming rationale and auth-core.ts for the configuration itself.
  */
-import { building } from '$app/environment';
+import { building } from '$app/env';
 import { createAuth, type Auth } from './auth-core';
 import { db } from './db';
 import { passwordEntryHandler } from './password-entry';

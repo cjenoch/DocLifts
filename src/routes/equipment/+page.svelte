@@ -6,9 +6,9 @@
 		confidenceBadge,
 		isHttpUrl,
 		resistanceLabel
-	} from '$lib/catalog-labels';
+	} from '#lib/catalog-labels.ts';
 	import type { PageData } from './$types';
-	import { pageTitle } from '$lib/app-shell';
+	import { pageTitle } from '#lib/app-shell.ts';
 	let { data }: { data: PageData } = $props();
 
 	// Pagination links keep every filter; only `page` changes.

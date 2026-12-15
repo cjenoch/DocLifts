@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import type { ActionData, PageData } from './$types';
-	import { pageTitle } from '$lib/app-shell';
-	import { BODY_REGIONS, equipmentLabel, pickerUi as ui } from '$lib/picker-ui';
+	import { pageTitle } from '#lib/app-shell.ts';
+	import { BODY_REGIONS, equipmentLabel, pickerUi as ui } from '#lib/picker-ui.ts';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	const groups = $derived(
 		[...BODY_REGIONS, null]

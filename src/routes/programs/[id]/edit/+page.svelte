@@ -1,7 +1,7 @@
 <script lang="ts">
-	import ProgramEditor from '$lib/components/ProgramEditor.svelte';
+	import ProgramEditor from '#lib/components/ProgramEditor.svelte';
 	import type { PageProps } from './$types';
-	import { pageTitle } from '$lib/app-shell';
+	import { pageTitle } from '#lib/app-shell.ts';
 	let { data, form }: PageProps = $props();
 </script>
 

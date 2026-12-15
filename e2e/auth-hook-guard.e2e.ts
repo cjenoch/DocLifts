@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import * as s from '$lib/server/db/schema';
+import * as s from '#lib/server/db/schema.ts';
 import { count, eq } from 'drizzle-orm';
 import { sql } from 'drizzle-orm';
 import {
@@ -8,7 +8,7 @@ import {
 	signInAs,
 	startTestServer,
 	type TestDb
-} from '$lib/server/test-auth-helpers';
+} from '#lib/server/test-auth-helpers.ts';
 
 /**
  * The guard must be AHEAD of form actions, not merely ahead of `load`.

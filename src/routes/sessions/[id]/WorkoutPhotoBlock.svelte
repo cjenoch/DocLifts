@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { workoutUi } from '$lib/workout-ui';
+	import { workoutUi } from '#lib/workout-ui.ts';
 	import type { Action } from 'svelte/action';
 	import type { PageData } from './$types';
 	import type { WorkoutPhotos } from './workout-photos.svelte';

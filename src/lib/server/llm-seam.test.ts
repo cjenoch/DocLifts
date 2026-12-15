@@ -43,7 +43,7 @@ describe('the LLM seam', () => {
 		expect(SDK_IMPORT.test(`import { MockLanguageModelV4 } from 'ai/test';`)).toBe(true);
 		expect(SDK_IMPORT.test(`const m = await import("@openrouter/ai-sdk-provider")`)).toBe(true);
 		expect(SDK_IMPORT.test(`import x from '@ai-sdk/anthropic';`)).toBe(true);
-		expect(SDK_IMPORT.test(`import { complete } from '$lib/server/llm';`)).toBe(false);
+		expect(SDK_IMPORT.test(`import { complete } from '#lib/server/llm/index.ts';`)).toBe(false);
 		expect(SDK_IMPORT.test(`import { aim } from 'aim';`)).toBe(false);
 	});
 

@@ -1,7 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { dayKeyIn, userTimeZone, zoneOrUtc } from '$lib/server/user-time-zone';
+import { dayKeyIn, userTimeZone, zoneOrUtc } from '#lib/server/user-time-zone.ts';
 import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
-import { db, days, programs, sessions } from '$lib/server/db';
+import { db, days, programs, sessions } from '#lib/server/db/index.ts';
 import {
 	listDeletedSessionsForProgram,
 	loadProgramOwnedSession,
@@ -10,13 +10,13 @@ import {
 	startSessionForDay,
 	hardDeleteSession,
 	purgeDeletedSessionsForProgram
-} from '$lib/server/sessions';
+} from '#lib/server/sessions.ts';
 import { z } from 'zod';
-import { requireUser } from '$lib/server/request-user';
+import { requireUser } from '#lib/server/request-user.ts';
 import type { Actions, PageServerLoad } from './$types';
-import { sessionIs } from '$lib/server/workout-state-sql';
-import { sessionPhase } from '$lib/workout-state';
-import { currentProgramVersion } from '$lib/server/program-versions';
+import { sessionIs } from '#lib/server/workout-state-sql.ts';
+import { sessionPhase } from '#lib/workout-state.ts';
+import { currentProgramVersion } from '#lib/server/program-versions.ts';
 
 const uuidParamSchema = z.string().uuid();
 

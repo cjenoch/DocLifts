@@ -18,15 +18,15 @@ import { oauthFixture } from './mcp-fixture';
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { chromium, type Browser } from 'playwright';
-import { setupTestDb, resetTestDb } from '$lib/server/test-db';
+import { setupTestDb, resetTestDb } from '#lib/server/test-db.ts';
 import {
 	freshTestDb,
 	seedTestUser,
 	signInAs,
 	startTestServer
-} from '$lib/server/test-auth-helpers';
-import * as s from '$lib/server/db/schema';
-import { smallPng } from '$lib/server/photos/test-fixtures';
+} from '#lib/server/test-auth-helpers.ts';
+import * as s from '#lib/server/db/schema.ts';
+import { smallPng } from '#lib/server/photos/test-fixtures.ts';
 import { postPhoto, reviewedPhotoId } from './photo-upload';
 
 const { run, executablePath } = browserSuite();

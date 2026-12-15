@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { requireUser } from '$lib/server/request-user';
-import { setUserTimeZone } from '$lib/server/user-time-zone';
+import { db } from '#lib/server/db/index.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { setUserTimeZone } from '#lib/server/user-time-zone.ts';
 import type { RequestHandler } from './$types';
 
 /**

@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
-import { setupTestDb, resetTestDb, withTwoUsers, type TestDb } from '$lib/server/test-db';
+import { setupTestDb, resetTestDb, withTwoUsers, type TestDb } from '#lib/server/test-db.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -13,8 +13,8 @@ vi.mock('$lib/server/db', async () => {
 });
 
 import { load } from './+page.server';
-import * as s from '$lib/server/db/schema';
-import { startQuickSession } from '$lib/server/quick-workouts';
+import * as s from '#lib/server/db/schema.ts';
+import { startQuickSession } from '#lib/server/quick-workouts.ts';
 
 let harness: Awaited<ReturnType<typeof setupTestDb>>;
 beforeAll(async () => {

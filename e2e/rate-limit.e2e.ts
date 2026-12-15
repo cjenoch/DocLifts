@@ -27,9 +27,9 @@
  * is the test that notices.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { resetTestDb, setupTestDb, type TestDb } from '$lib/server/test-db';
-import { seedTestUser, startTestServer, TEST_PASSWORD } from '$lib/server/test-auth-helpers';
-import { authSessions } from '$lib/server/db/auth-schema';
+import { resetTestDb, setupTestDb, type TestDb } from '#lib/server/test-db.ts';
+import { seedTestUser, startTestServer, TEST_PASSWORD } from '#lib/server/test-auth-helpers.ts';
+import { authSessions } from '#lib/server/db/auth-schema.ts';
 
 let stopServer = async () => {};
 let origin: string;

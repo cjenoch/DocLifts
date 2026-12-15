@@ -15,8 +15,8 @@
  * that moves both to startup. Only a real process start can show that.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { setupTestDb } from '$lib/server/test-db';
-import { startTestServer } from '$lib/server/test-auth-helpers';
+import { setupTestDb } from '#lib/server/test-db.ts';
+import { startTestServer } from '#lib/server/test-auth-helpers.ts';
 
 let harness: Awaited<ReturnType<typeof setupTestDb>>;
 

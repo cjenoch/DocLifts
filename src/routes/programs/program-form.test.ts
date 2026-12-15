@@ -2,8 +2,8 @@ import { expect, it, vi } from 'vitest';
 import { actions as createActions } from './new/+page.server';
 import { actions as editActions } from './[id]/edit/+page.server';
 
-vi.mock('$lib/server/db', () => ({ db: {} }));
-vi.mock('$lib/server/program-builder', () => ({
+vi.mock('#lib/server/db/index.ts', () => ({ db: {} }));
+vi.mock('#lib/server/program-builder.ts', () => ({
 	listProgramExercises: vi.fn(),
 	loadProgramDraft: vi.fn(),
 	saveProgramDraft: vi.fn()

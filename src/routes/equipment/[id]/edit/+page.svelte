@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { LATERALITY_LABELS } from '$lib/catalog-labels';
+	import { LATERALITY_LABELS } from '#lib/catalog-labels.ts';
 	import type { ActionData, PageData } from './$types';
-	import { pageTitle } from '$lib/app-shell';
+	import { pageTitle } from '#lib/app-shell.ts';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	const m = $derived(data.model);
 	const title = $derived([m.manufacturer, m.code, m.name].filter(Boolean).join(' '));

@@ -1,6 +1,6 @@
 /**
- * Workout state has one vocabulary: `$lib/workout-state` (sessionPhase,
- * setStatus, workoutCapabilities) and `$lib/server/workout-state-sql`
+ * Workout state has one vocabulary: `#lib/workout-state` (sessionPhase,
+ * setStatus, workoutCapabilities) and `#lib/server/workout-state-sql`
  * (sessionIs, setIs, historyFilter).
  *
  * Made mechanical: no file under src/ outside the allowlist may spell a session

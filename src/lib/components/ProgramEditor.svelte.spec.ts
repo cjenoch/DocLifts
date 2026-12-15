@@ -1,9 +1,9 @@
 import { beforeEach, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import ProgramEditor from './ProgramEditor.svelte';
-import { programDraftSchema, type ProgramDraft } from '$lib/program-draft';
-import { STARTER_TEMPLATES } from '$lib/starter-templates';
-import { editorUi as ui } from '$lib/editor-ui';
+import { programDraftSchema, type ProgramDraft } from '#lib/program-draft.ts';
+import { STARTER_TEMPLATES } from '#lib/starter-templates.ts';
+import { editorUi as ui } from '#lib/editor-ui.ts';
 
 const library = [
 	{

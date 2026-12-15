@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
-import { db, privacyDeletions } from '$lib/server/db';
-import { deletionEnabled } from '$lib/server/privacy/ledger';
-import { deletionJobState } from '$lib/server/privacy/lifecycle';
+import { db, privacyDeletions } from '#lib/server/db/index.ts';
+import { deletionEnabled } from '#lib/server/privacy/ledger.ts';
+import { deletionJobState } from '#lib/server/privacy/lifecycle.ts';
 import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ cookies }) => {
 	const id = cookies.get('doclifts.deletion');

@@ -19,8 +19,8 @@
 		programFormBytes,
 		programDraftSchema,
 		type ProgramDraft
-	} from '$lib/program-draft';
-	import { STARTER_TEMPLATES } from '$lib/starter-templates';
+	} from '#lib/program-draft.ts';
+	import { STARTER_TEMPLATES } from '#lib/starter-templates.ts';
 	import {
 		DEFAULT_PATTERN,
 		PATTERN_LIMITS,
@@ -32,8 +32,8 @@
 		setsFromPattern,
 		summaryLine,
 		type Pattern
-	} from '$lib/program-pattern';
-	import { editorUi as ui } from '$lib/editor-ui';
+	} from '#lib/program-pattern.ts';
+	import { editorUi as ui } from '#lib/editor-ui.ts';
 	import ExerciseChooser from './ExerciseChooser.svelte';
 
 	type LibraryExercise = { id: string; name: string; equipmentType: string; isLowerBody: boolean };

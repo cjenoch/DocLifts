@@ -3,10 +3,10 @@
 	import { beforeNavigate } from '$app/navigation';
 	import { onMount, untrack, tick } from 'svelte';
 	import type { PageData } from './$types';
-	import type { WorkoutLayout, FieldChoice } from '$lib/workout-layout.svelte';
-	import type { SubmitFunction } from '@sveltejs/kit';
-	import { workoutUi as ui } from '$lib/workout-ui';
-	import { isCompleted } from '$lib/workout-state';
+	import type { WorkoutLayout, FieldChoice } from '#lib/workout-layout.svelte.ts';
+	import type { SubmitFunction } from '$app/forms';
+	import { workoutUi as ui } from '#lib/workout-ui.ts';
+	import { isCompleted } from '#lib/workout-state.ts';
 	type Set = PageData['groups'][number]['sets'][number];
 	let {
 		set,

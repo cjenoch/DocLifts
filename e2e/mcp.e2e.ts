@@ -6,9 +6,9 @@ import {
 	seedTestUser,
 	startTestServer,
 	TEST_PASSWORD
-} from '$lib/server/test-auth-helpers';
+} from '#lib/server/test-auth-helpers.ts';
 import { oauthFixture, RESOURCE } from './mcp-fixture';
-import * as s from '$lib/server/db/schema';
+import * as s from '#lib/server/db/schema.ts';
 let h: Awaited<ReturnType<typeof freshTestDb>>,
 	browser: Browser,
 	origin: string,

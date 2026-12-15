@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { workoutUi } from '$lib/workout-ui';
-	import { appShell, pageTitle } from '$lib/app-shell';
+	import { workoutUi } from '#lib/workout-ui.ts';
+	import { appShell, pageTitle } from '#lib/app-shell.ts';
 
 	let { data }: { data: PageData } = $props();
 </script>

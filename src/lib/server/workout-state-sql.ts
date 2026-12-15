@@ -1,6 +1,6 @@
 /**
  * Server-side SQL spelling of the workout-state vocabulary in
- * `$lib/workout-state`. The only place the session-phase and set-completed
+ * `#lib/workout-state`. The only place the session-phase and set-completed
  * predicates are written as SQL. Each member is a function so every call
  * returns a fresh fragment that can sit inside any number of `and()`s.
  */

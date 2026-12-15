@@ -1,7 +1,6 @@
 import { configureStorageLocks, closeStorageLocks } from '../privacy/storage-lock';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
-import { env } from '$env/dynamic/private';
 import * as authSchema from './auth-schema';
 import * as schema from './schema';
 
@@ -18,7 +17,7 @@ export {
 	authTables
 } from './auth-schema';
 
-if (!env.DATABASE_URL) {
+if (!process.env.DATABASE_URL) {
 	throw new Error('DATABASE_URL not set — check .env');
 }
 
@@ -61,9 +60,9 @@ export function assertTestDatabaseUrl(url: string): string {
 // migration run binds a real database rather than failing loudly.
 //
 // Refuse test runs against a database without the explicit test suffix.
-if (process.env.VITEST) assertTestDatabaseUrl(env.DATABASE_URL);
+if (process.env.VITEST) assertTestDatabaseUrl(process.env.DATABASE_URL);
 
-const client = postgres(env.DATABASE_URL, { max: 10 });
+const client = postgres(process.env.DATABASE_URL, { max: 10 });
 
 // Close the pool when adapter-node shuts down, or the process never exits.
 //
@@ -86,6 +85,6 @@ process.once('sveltekit:shutdown', () => {
 });
 
 export const db = drizzle(client, { schema });
-configureStorageLocks(db, env.DATABASE_URL);
+configureStorageLocks(db, process.env.DATABASE_URL);
 
 export * from './schema';

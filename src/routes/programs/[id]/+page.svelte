@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { sessionPhase } from '$lib/workout-state';
-	import TrashAction from '$lib/TrashAction.svelte';
-	import TrashPurgeForm from '$lib/TrashPurgeForm.svelte';
+	import { sessionPhase } from '#lib/workout-state.ts';
+	import TrashAction from '#lib/TrashAction.svelte';
+	import TrashPurgeForm from '#lib/TrashPurgeForm.svelte';
 	import { enhance } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
 	import type { ActionData, PageData } from './$types';
-	import { pageTitle } from '$lib/app-shell';
-	import { programUi } from '$lib/program-ui';
-	import { dayKeyIn, displayZone, lastLocalDays } from '$lib/local-day';
+	import { pageTitle } from '#lib/app-shell.ts';
+	import { programUi } from '#lib/program-ui.ts';
+	import { dayKeyIn, displayZone, lastLocalDays } from '#lib/local-day.ts';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 

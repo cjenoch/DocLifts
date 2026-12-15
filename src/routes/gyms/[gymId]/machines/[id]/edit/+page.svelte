@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { defaultMachineLabel } from '$lib/catalog-labels';
+	import { defaultMachineLabel } from '#lib/catalog-labels.ts';
 	import type { ActionData, PageData } from './$types';
-	import { pageTitle } from '$lib/app-shell';
-	import { machineAdminUi as ui } from '$lib/machine-admin-ui';
+	import { pageTitle } from '#lib/app-shell.ts';
+	import { machineAdminUi as ui } from '#lib/machine-admin-ui.ts';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	const m = $derived(data.machine);
 	const fallback = $derived(data.model ? defaultMachineLabel(data.model) : null);

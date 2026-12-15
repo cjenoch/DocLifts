@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { pageTitle } from '$lib/app-shell';
+	import { pageTitle } from '#lib/app-shell.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

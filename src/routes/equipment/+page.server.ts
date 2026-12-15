@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db';
-import { browseFacets, browseModels, parseBrowseParams } from '$lib/server/catalog';
-import { requireUser } from '$lib/server/request-user';
+import { db } from '#lib/server/db/index.ts';
+import { browseFacets, browseModels, parseBrowseParams } from '#lib/server/catalog.ts';
+import { requireUser } from '#lib/server/request-user.ts';
 import type { PageServerLoad } from './$types';
 
 // Read-only, GET-form filters. Global catalog rows plus this user's own.

@@ -43,7 +43,7 @@ import {
 	startTestServer,
 	TEST_PASSWORD,
 	type TestDb
-} from '$lib/server/test-auth-helpers';
+} from '#lib/server/test-auth-helpers.ts';
 
 const EMAIL = 'origin-check@test.local';
 

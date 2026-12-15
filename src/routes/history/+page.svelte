@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { workoutUi } from '$lib/workout-ui';
-	import TrashAction from '$lib/TrashAction.svelte';
-	import { appShell, pageTitle } from '$lib/app-shell';
-	import { sessionPhase, type SessionLike } from '$lib/workout-state';
+	import { workoutUi } from '#lib/workout-ui.ts';
+	import TrashAction from '#lib/TrashAction.svelte';
+	import { appShell, pageTitle } from '#lib/app-shell.ts';
+	import { sessionPhase, type SessionLike } from '#lib/workout-state.ts';
 
 	let { data }: { data: PageData } = $props();
 

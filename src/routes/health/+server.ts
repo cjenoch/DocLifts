@@ -20,8 +20,8 @@
  * rendered HTML.
  */
 import { json } from '@sveltejs/kit';
-import { db } from '$lib/server/db';
-import { databaseReady } from '$lib/server/health';
+import { db } from '#lib/server/db/index.ts';
+import { databaseReady } from '#lib/server/health.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {

@@ -20,9 +20,9 @@
  * to leave to the browser's discretion.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { setupTestDb } from '$lib/server/test-db';
-import { seedTestUser, startTestServer, TEST_PASSWORD } from '$lib/server/test-auth-helpers';
-import { auth } from '$lib/server/auth';
+import { setupTestDb } from '#lib/server/test-db.ts';
+import { seedTestUser, startTestServer, TEST_PASSWORD } from '#lib/server/test-auth-helpers.ts';
+import { auth } from '#lib/server/auth.ts';
 
 let stopServer = async () => {};
 let origin: string;
@@ -230,8 +230,8 @@ describe('the proxied sign-in request is what the browser sent (mechanism)', () 
 	 */
 
 	it('forwards Origin on sign-in, so Better Auth validates against the real origin', async () => {
-		const { signInViaHandler } = await import('$lib/server/auth-proxy');
-		const { auth } = await import('$lib/server/auth');
+		const { signInViaHandler } = await import('#lib/server/auth-proxy.ts');
+		const { auth } = await import('#lib/server/auth.ts');
 
 		let seen: Headers | null = null;
 		const original = auth.handler.bind(auth);
@@ -261,7 +261,7 @@ describe('the proxied sign-in request is what the browser sent (mechanism)', () 
 	});
 
 	it('forwards the cookie, and sign-out keeps its path to the session row', async () => {
-		const { forwardedHeaders } = await import('$lib/server/auth-proxy');
+		const { forwardedHeaders } = await import('#lib/server/auth-proxy.ts');
 		const built = forwardedHeaders(
 			new Headers({ origin: 'https://doclifts.invalid', cookie: 'theme=dark' }),
 			{ contentType: 'application/json' }

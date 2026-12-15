@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db';
-import { reportSnapshot } from '$lib/server/machine-reports';
-import { requireUser } from '$lib/server/request-user';
+import { db } from '#lib/server/db/index.ts';
+import { reportSnapshot } from '#lib/server/machine-reports.ts';
+import { requireUser } from '#lib/server/request-user.ts';
 import type { PageServerLoad } from './$types';
 
 // Every query behind this page lives in reportSnapshot, owner-scoped. The

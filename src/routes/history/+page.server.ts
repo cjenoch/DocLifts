@@ -1,15 +1,15 @@
-import { homeState } from '$lib/server/home';
+import { homeState } from '#lib/server/home.ts';
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod';
-import { db } from '$lib/server/db';
-import { historyForLocalMonth } from '$lib/server/history';
-import { dayKeyIn, userTimeZone, zoneOrUtc } from '$lib/server/user-time-zone';
+import { db } from '#lib/server/db/index.ts';
+import { historyForLocalMonth } from '#lib/server/history.ts';
+import { dayKeyIn, userTimeZone, zoneOrUtc } from '#lib/server/user-time-zone.ts';
 import {
 	hardDeleteSession,
 	listDeletedSessionsForUser,
 	restoreSoftDeletedSession
-} from '$lib/server/sessions';
-import { requireUser } from '$lib/server/request-user';
+} from '#lib/server/sessions.ts';
+import { requireUser } from '#lib/server/request-user.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const MONTH = /^(\d{4})-(0[1-9]|1[0-2])$/;

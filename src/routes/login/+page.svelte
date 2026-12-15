@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { ActionData } from './$types';
-	import PasswordInput from '$lib/PasswordInput.svelte';
-	import BuildVersion from '$lib/BuildVersion.svelte';
-	import { appShell } from '$lib/app-shell';
+	import PasswordInput from '#lib/PasswordInput.svelte';
+	import BuildVersion from '#lib/BuildVersion.svelte';
+	import { appShell } from '#lib/app-shell.ts';
 
 	let { form, data }: { form: ActionData; data: { next?: string } } = $props();
 

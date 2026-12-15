@@ -26,7 +26,7 @@ import {
 	startTestServer,
 	TEST_PASSWORD,
 	type TestDb
-} from '$lib/server/test-auth-helpers';
+} from '#lib/server/test-auth-helpers.ts';
 
 const EMAIL = 'change-password@test.local';
 const NEW_PASSWORD = 'a brand new passphrase';

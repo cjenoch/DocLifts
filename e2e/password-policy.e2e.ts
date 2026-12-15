@@ -12,9 +12,9 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { sql } from 'drizzle-orm';
-import { auth } from '$lib/server/auth';
-import { createUser } from '$lib/server/users';
-import { freshTestDb, startTestServer, type TestDb } from '$lib/server/test-auth-helpers';
+import { auth } from '#lib/server/auth.ts';
+import { createUser } from '#lib/server/users.ts';
+import { freshTestDb, startTestServer, type TestDb } from '#lib/server/test-auth-helpers.ts';
 
 const EMAIL = 'policy-existing@test.local';
 /** 12 characters: valid when set (default minimum), short of the raised one. */

@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { asc, eq } from 'drizzle-orm';
-import { createTestUser, setupTestDb, resetTestDb, type TestDb } from '$lib/server/test-db';
-import { startSessionForDay } from '$lib/server/sessions';
-import { createGym, createMachine } from '$lib/server/machines';
+import { createTestUser, setupTestDb, resetTestDb, type TestDb } from '#lib/server/test-db.ts';
+import { startSessionForDay } from '#lib/server/sessions.ts';
+import { createGym, createMachine } from '#lib/server/machines.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -17,7 +17,7 @@ vi.mock('$lib/server/db', async () => {
 });
 
 import { actions, load } from './+page.server';
-import * as s from '$lib/server/db/schema';
+import * as s from '#lib/server/db/schema.ts';
 
 let harness: Awaited<ReturnType<typeof setupTestDb>>;
 beforeAll(async () => {
@@ -359,8 +359,8 @@ it('bindMachine from the add sheet (0.8.1): a machine named there is made and bo
 
 it('marks a quick workout, and moving an ended one to Trash returns to History', async () => {
 	// 0.5.1: a quick workout's program has no page to return to.
-	const { startQuickSession } = await import('$lib/server/quick-workouts');
-	const { endSession } = await import('$lib/server/sessions');
+	const { startQuickSession } = await import('#lib/server/quick-workouts.ts');
+	const { endSession } = await import('#lib/server/sessions.ts');
 	const db = testDb.db!;
 	const gym = await createGym(db, userId, { name: 'G' });
 	const started = await startQuickSession(db, userId, gym.id);

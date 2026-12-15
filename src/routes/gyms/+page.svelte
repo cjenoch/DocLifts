@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageData, ActionData } from './$types';
-	import { appShell, pageTitle } from '$lib/app-shell';
-	import { machineAdminUi as ui } from '$lib/machine-admin-ui';
+	import { appShell, pageTitle } from '#lib/app-shell.ts';
+	import { machineAdminUi as ui } from '#lib/machine-admin-ui.ts';
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	const scopeText = $derived(
 		data.scope === 'search'

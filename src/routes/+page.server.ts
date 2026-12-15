@@ -1,9 +1,9 @@
 import { and, eq, isNull } from 'drizzle-orm';
-import { db, programs } from '$lib/server/db';
-import { requireUser } from '$lib/server/request-user';
-import { openQuickSessionId } from '$lib/server/quick-workouts';
-import { homeState } from '$lib/server/home';
-import { machinesToName } from '$lib/server/photo-workout';
+import { db, programs } from '#lib/server/db/index.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { openQuickSessionId } from '#lib/server/quick-workouts.ts';
+import { homeState } from '#lib/server/home.ts';
+import { machinesToName } from '#lib/server/photo-workout.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {

@@ -33,18 +33,19 @@
  * actions are where the writes happen.
  */
 import { svelteKitHandler } from 'better-auth/svelte-kit';
-import { building } from '$app/environment';
+import { building } from '$app/env';
 import { sequence } from '@sveltejs/kit/hooks';
-import { redirect, type Handle, type ServerInit } from '@sveltejs/kit';
-import { loginThrottle, throttleConfigLogLine } from '$lib/server/login-throttle';
-import { auth } from '$lib/server/auth';
-import { csrfBoundary } from '$lib/server/csrf-boundary';
-import { db, authUsers } from '$lib/server/db';
+import { redirect } from '@sveltejs/kit';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
+import { loginThrottle, throttleConfigLogLine } from '#lib/server/login-throttle.ts';
+import { auth } from '#lib/server/auth.ts';
+import { csrfBoundary } from '#lib/server/csrf-boundary.ts';
+import { db, authUsers } from '#lib/server/db/index.ts';
 import { eq, and } from 'drizzle-orm';
-import { userIsActive } from '$lib/server/session-liveness';
-import { isAssetPath, isPublicPath, resolveAuthRedirect } from '$lib/server/request-user';
-import { redirectWithNoStore } from '$lib/server/redirect-no-store';
-import { warnIfNoLoginCapableAccount } from '$lib/server/startup-account-check';
+import { userIsActive } from '#lib/server/session-liveness.ts';
+import { isAssetPath, isPublicPath, resolveAuthRedirect } from '#lib/server/request-user.ts';
+import { redirectWithNoStore } from '#lib/server/redirect-no-store.ts';
+import { warnIfNoLoginCapableAccount } from '#lib/server/startup-account-check.ts';
 
 /**
  * The no-login-capable-account warning, fired once.

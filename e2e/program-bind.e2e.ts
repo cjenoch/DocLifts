@@ -10,17 +10,17 @@ import { browserSuite, authenticatedPage, violations } from './browser';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { chromium, type Browser, type Page } from 'playwright';
 import { and, eq } from 'drizzle-orm';
-import { setupTestDb } from '$lib/server/test-db';
+import { setupTestDb } from '#lib/server/test-db.ts';
 import {
 	freshTestDb,
 	seedTestUser,
 	signInAs,
 	startTestServer
-} from '$lib/server/test-auth-helpers';
-import * as s from '$lib/server/db/schema';
-import { createGym, createMachine } from '$lib/server/machines';
-import { startSessionForDay } from '$lib/server/sessions';
-import { pickerUi as ui } from '$lib/picker-ui';
+} from '#lib/server/test-auth-helpers.ts';
+import * as s from '#lib/server/db/schema.ts';
+import { createGym, createMachine } from '#lib/server/machines.ts';
+import { startSessionForDay } from '#lib/server/sessions.ts';
+import { pickerUi as ui } from '#lib/picker-ui.ts';
 
 const { run, executablePath } = browserSuite();
 

@@ -7,12 +7,12 @@ import {
 	resetTestDb,
 	withTwoUsers,
 	type TestDb
-} from '$lib/server/test-db';
-import { endSession, startSessionForDay } from '$lib/server/sessions';
+} from '#lib/server/test-db.ts';
+import { endSession, startSessionForDay } from '#lib/server/sessions.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -22,7 +22,7 @@ vi.mock('$lib/server/db', async () => {
 });
 
 import { actions, load } from './+page.server';
-import * as s from '$lib/server/db/schema';
+import * as s from '#lib/server/db/schema.ts';
 
 let harness: Awaited<ReturnType<typeof setupTestDb>>;
 beforeAll(async () => {
@@ -193,7 +193,7 @@ it("load returns 404 for another user's program", async () => {
 it('a system program has no program page: 404, like a missing id', async () => {
 	// 0.5.1: the quick-workout program is hidden from every program control.
 	const { isHttpError } = await import('@sveltejs/kit');
-	const { ensureQuickProgram } = await import('$lib/server/quick-workouts');
+	const { ensureQuickProgram } = await import('#lib/server/quick-workouts.ts');
 	const [ordinary] = await testDb
 		.db!.insert(s.programs)
 		.values({ name: 'Mine', userId })
@@ -211,7 +211,7 @@ it('a system program has no program page: 404, like a missing id', async () => {
 // decision, 2026-11-08). Phone: reached from History's "(archived)" link.
 async function retiredProgram() {
 	const db = testDb.db!;
-	const { duplicateProgramForEditInTransaction } = await import('$lib/server/programs');
+	const { duplicateProgramForEditInTransaction } = await import('#lib/server/programs.ts');
 	const [program] = await db.insert(s.programs).values({ name: 'Old', userId }).returning();
 	const [day] = await db
 		.insert(s.days)
@@ -237,7 +237,7 @@ it('load marks a retired version read-only and names its current version', async
 
 it('startSession refuses a retired version with 409 and writes no session', async () => {
 	const { programId, dayId, currentId } = await retiredProgram();
-	const { programUi } = await import('$lib/program-ui');
+	const { programUi } = await import('#lib/program-ui.ts');
 	const result = await actions.startSession(post(programId, { dayId }));
 	expect(result).toMatchObject({ status: 409, data: { message: programUi.startRefused } });
 	expect(await testDb.db!.select().from(s.sessions)).toHaveLength(0);
@@ -261,7 +261,7 @@ it('load still offers Resume for a workout open on a retired version', async () 
 		.returning();
 	const open = await startSessionForDay(db, userId, day.id);
 	if (!open.ok) throw new Error(open.message);
-	const { duplicateProgramForEditInTransaction } = await import('$lib/server/programs');
+	const { duplicateProgramForEditInTransaction } = await import('#lib/server/programs.ts');
 	await db.transaction((tx) => duplicateProgramForEditInTransaction(tx, userId, program.id));
 	const data = await load(loadAs(program.id));
 	expect(data).toMatchObject({ retired: { current: { name: 'Old' } } });

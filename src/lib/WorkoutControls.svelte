@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { workoutLayouts, type WorkoutLayoutPreferences } from '$lib/workout-layout.svelte';
+	import { workoutLayouts, type WorkoutLayoutPreferences } from '#lib/workout-layout.svelte.ts';
 	let {
 		preferences,
 		editing = $bindable(false),

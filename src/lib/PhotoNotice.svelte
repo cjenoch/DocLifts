@@ -2,7 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { applyAction } from '$app/forms';
 	import { invalidateAll } from '$app/navigation';
-	import { PHOTO_NOTICE_VERSION } from '$lib/photo-privacy';
+	import { PHOTO_NOTICE_VERSION } from '#lib/photo-privacy.ts';
 	let { collapsed = false }: { collapsed?: boolean } = $props();
 	let busy = $state(false);
 	let message = $state('');

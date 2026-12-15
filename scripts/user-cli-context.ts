@@ -5,7 +5,7 @@
  * both deliberate:
  *
  *  1. No import of `db/index.ts` or `auth.ts`. Both reach `$env/dynamic/private`
- *     and `$app/environment`, which exist only inside SvelteKit's Vite
+ *     and `$app/env`, which exist only inside SvelteKit's Vite
  *     pipeline. Importing them under bare tsx fails with
  *     `Cannot find package '$env'`.
  *

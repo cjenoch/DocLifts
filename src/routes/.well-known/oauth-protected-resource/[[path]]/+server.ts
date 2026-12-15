@@ -1,4 +1,4 @@
-import { mcpResource, MCP_SCOPES } from '$lib/server/mcp/config';
+import { mcpResource, MCP_SCOPES } from '#lib/server/mcp/config.ts';
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 export const GET: RequestHandler = ({ params }) => {

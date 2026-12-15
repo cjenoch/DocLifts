@@ -7,7 +7,7 @@ import { MCP_SCOPES, mcpResource, tokenHash } from './mcp/config';
  * --------------------
  * `pnpm user:bootstrap` / `user:create` / `user:set-password` have to run
  * outside a SvelteKit build, under bare `tsx`. They cannot import `auth.ts`,
- * because that module reaches `$env/dynamic/private` and `$app/environment` —
+ * because that module reaches `$env/dynamic/private` and `$app/env` —
  * specifiers that only exist inside SvelteKit's Vite pipeline. Under bare tsx
  * the CLI died with:
  *

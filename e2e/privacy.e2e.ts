@@ -7,12 +7,12 @@ import {
 	seedTestUser,
 	signInAs,
 	startTestServer
-} from '$lib/server/test-auth-helpers';
-import * as s from '$lib/server/db/schema';
-import { PHOTO_NOTICE_VERSION } from '$lib/photo-privacy';
-import { smallPng } from '$lib/server/photos/test-fixtures';
+} from '#lib/server/test-auth-helpers.ts';
+import * as s from '#lib/server/db/schema.ts';
+import { PHOTO_NOTICE_VERSION } from '#lib/photo-privacy.ts';
+import { smallPng } from '#lib/server/photos/test-fixtures.ts';
 import { postPhoto } from './photo-upload';
-import { workoutUi } from '$lib/workout-ui';
+import { workoutUi } from '#lib/workout-ui.ts';
 
 const { run, executablePath } = browserSuite();
 run('photo privacy at first use (production build)', () => {

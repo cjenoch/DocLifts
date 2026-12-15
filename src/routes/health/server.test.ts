@@ -11,7 +11,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const { transaction } = vi.hoisted(() => ({ transaction: vi.fn() }));
-vi.mock('$lib/server/db', () => ({ db: { transaction } }));
+vi.mock('#lib/server/db/index.ts', () => ({ db: { transaction } }));
 
 const { GET } = await import('./+server');
 

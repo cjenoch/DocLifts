@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import { parseSetCookieHeader, toCookieOptions } from 'better-auth/cookies';
-import { signOutViaHandler } from '$lib/server/auth-proxy';
+import { signOutViaHandler } from '#lib/server/auth-proxy.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**

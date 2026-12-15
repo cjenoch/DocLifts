@@ -1,10 +1,10 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { parseSetCookieHeader, toCookieOptions } from 'better-auth/cookies';
-import { auth } from '$lib/server/auth';
-import { signInViaHandler, SIGN_IN_WINDOW_SECONDS } from '$lib/server/auth-proxy';
-import { loginWaitFor } from '$lib/server/password-entry';
-import { isSafeNext } from '$lib/server/request-user';
-import { errorCodeFrom, logLoginAttempt } from '$lib/server/login-attempt-log';
+import { auth } from '#lib/server/auth.ts';
+import { signInViaHandler, SIGN_IN_WINDOW_SECONDS } from '#lib/server/auth-proxy.ts';
+import { loginWaitFor } from '#lib/server/password-entry.ts';
+import { isSafeNext } from '#lib/server/request-user.ts';
+import { errorCodeFrom, logLoginAttempt } from '#lib/server/login-attempt-log.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 /**

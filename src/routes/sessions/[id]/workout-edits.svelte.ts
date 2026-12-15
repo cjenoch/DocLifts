@@ -1,7 +1,7 @@
 import { beforeNavigate, invalidateAll } from '$app/navigation';
 import { onMount } from 'svelte';
-import { workoutUi } from '$lib/workout-ui';
-import type { SubmitFunction } from '@sveltejs/kit';
+import { workoutUi } from '#lib/workout-ui.ts';
+import type { SubmitFunction } from '$app/forms';
 
 /** Page-owned removal state; menus may disappear without cancelling pending work. */
 export class WorkoutEdits {

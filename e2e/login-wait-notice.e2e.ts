@@ -21,7 +21,7 @@ import {
 	seedTestUser,
 	startTestServer,
 	TEST_PASSWORD
-} from '$lib/server/test-auth-helpers';
+} from '#lib/server/test-auth-helpers.ts';
 
 const EMAIL = 'wait-notice@test.local';
 /** No account behind it. The page must say exactly the same things. */

@@ -12,16 +12,16 @@ import { browserSuite, authenticatedPage } from './browser';
  */
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { chromium, type Browser } from 'playwright';
-import { setupTestDb } from '$lib/server/test-db';
+import { setupTestDb } from '#lib/server/test-db.ts';
 import {
 	freshTestDb,
 	seedTestUser,
 	signInAs,
 	startTestServer
-} from '$lib/server/test-auth-helpers';
-import * as s from '$lib/server/db/schema';
-import { duplicateProgramForEditInTransaction } from '$lib/server/programs';
-import { programUi } from '$lib/program-ui';
+} from '#lib/server/test-auth-helpers.ts';
+import * as s from '#lib/server/db/schema.ts';
+import { duplicateProgramForEditInTransaction } from '#lib/server/programs.ts';
+import { programUi } from '#lib/program-ui.ts';
 
 const { run, executablePath } = browserSuite();
 

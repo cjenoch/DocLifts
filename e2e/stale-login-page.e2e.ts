@@ -27,15 +27,15 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { sql } from 'drizzle-orm';
-import { auth } from '$lib/server/auth';
-import { setPassword } from '$lib/server/users';
+import { auth } from '#lib/server/auth.ts';
+import { setPassword } from '#lib/server/users.ts';
 import {
 	freshTestDb,
 	seedTestUser,
 	startTestServer,
 	TEST_PASSWORD,
 	type TestDb
-} from '$lib/server/test-auth-helpers';
+} from '#lib/server/test-auth-helpers.ts';
 
 const EMAIL = 'stale-page@test.local';
 const NEW_PASSWORD = 'changed out of band';

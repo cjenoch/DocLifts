@@ -2,7 +2,7 @@ import { fail, redirect, type RequestEvent } from '@sveltejs/kit';
 import { db } from './db';
 import { requireUser } from './request-user';
 import { acknowledgePhotoNotice } from './photo-privacy';
-import { PHOTO_NOTICE_VERSION, PHOTO_NOTICE_REQUIRED } from '$lib/photo-privacy';
+import { PHOTO_NOTICE_VERSION, PHOTO_NOTICE_REQUIRED } from '#lib/photo-privacy.ts';
 
 /** Same-page action: no redirect target or user ID is accepted from the client. */
 export async function photoNoticeAction({

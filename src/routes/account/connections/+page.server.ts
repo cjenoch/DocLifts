@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db';
-import { requireUser } from '$lib/server/request-user';
-import { connectionsForUser, revokeConnection } from '$lib/server/mcp/access';
-import { mcpResource } from '$lib/server/mcp/config';
+import { db } from '#lib/server/db/index.ts';
+import { requireUser } from '#lib/server/request-user.ts';
+import { connectionsForUser, revokeConnection } from '#lib/server/mcp/access.ts';
+import { mcpResource } from '#lib/server/mcp/config.ts';
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ locals }) => ({

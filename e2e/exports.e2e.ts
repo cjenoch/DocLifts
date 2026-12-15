@@ -10,9 +10,9 @@ import {
 	seedTestUser,
 	signInAs,
 	startTestServer
-} from '$lib/server/test-auth-helpers';
-import { seedExportFixture } from '$lib/server/exports/test-fixtures';
-import * as s from '$lib/server/db/schema';
+} from '#lib/server/test-auth-helpers.ts';
+import { seedExportFixture } from '#lib/server/exports/test-fixtures.ts';
+import * as s from '#lib/server/db/schema.ts';
 
 const { run, executablePath } = browserSuite();
 run('account downloads (production build)', () => {

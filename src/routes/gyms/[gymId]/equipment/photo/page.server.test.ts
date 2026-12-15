@@ -6,12 +6,12 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { setupTestDb, resetTestDb, withTwoUsers, type TestDb } from '$lib/server/test-db';
-import type { CompleteFn } from '$lib/server/photos/analyze';
+import { setupTestDb, resetTestDb, withTwoUsers, type TestDb } from '#lib/server/test-db.ts';
+import type { CompleteFn } from '#lib/server/photos/analyze.ts';
 
 const testDb = vi.hoisted(() => ({ db: null as TestDb | null }));
-vi.mock('$lib/server/db', async () => {
-	const schema = await import('$lib/server/db/schema');
+vi.mock('#lib/server/db/index.ts', async () => {
+	const schema = await import('#lib/server/db/schema.ts');
 	return {
 		get db() {
 			return testDb.db;
@@ -22,8 +22,8 @@ vi.mock('$lib/server/db', async () => {
 // The model: a mock behind the real `complete()` (llm/test-models.ts), so the
 // action's own analysis call runs end to end with no network.
 const llm = vi.hoisted(() => ({ complete: null as CompleteFn | null }));
-vi.mock('$lib/server/llm', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/server/llm')>();
+vi.mock('#lib/server/llm/index.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/server/llm/index.ts')>();
 	return {
 		...actual,
 		complete: ((...args: Parameters<CompleteFn>) =>
@@ -32,15 +32,15 @@ vi.mock('$lib/server/llm', async (importOriginal) => {
 });
 
 import { actions } from './+page.server';
-import * as s from '$lib/server/db/schema';
-import { setPhotoStoreForTests } from '$lib/server/photos/store';
+import * as s from '#lib/server/db/schema.ts';
+import { setPhotoStoreForTests } from '#lib/server/photos/store.ts';
 import {
 	CountingPhotoStore,
 	FIXTURE_CANDIDATE,
 	imageSentTo,
 	smallPng
-} from '$lib/server/photos/test-fixtures';
-import { answeringModel, scriptedModel, testComplete } from '$lib/server/llm/test-models';
+} from '#lib/server/photos/test-fixtures.ts';
+import { answeringModel, scriptedModel, testComplete } from '#lib/server/llm/test-models.ts';
 
 let harness: Awaited<ReturnType<typeof setupTestDb>>;
 let store: CountingPhotoStore;

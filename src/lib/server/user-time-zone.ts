@@ -123,4 +123,4 @@ export function utcWallOfLocal(localWall: string, timeZone: string): SQL {
 }
 
 /** 'YYYY-MM-DD' of an instant in `timeZone`, in JS (matches the SQL above). */
-export { dayKeyIn } from '$lib/local-day';
+export { dayKeyIn } from '#lib/local-day.ts';

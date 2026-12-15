@@ -10,11 +10,11 @@ import {
 	seedTestUser,
 	signInAs,
 	startTestServer
-} from '$lib/server/test-auth-helpers';
-import * as s from '$lib/server/db/schema';
-import { LOCAL_MODEL } from '$lib/server/llm/safety';
-import { smallPng } from '$lib/server/photos/test-fixtures';
-import { workoutUi } from '$lib/workout-ui';
+} from '#lib/server/test-auth-helpers.ts';
+import * as s from '#lib/server/db/schema.ts';
+import { LOCAL_MODEL } from '#lib/server/llm/safety.ts';
+import { smallPng } from '#lib/server/photos/test-fixtures.ts';
+import { workoutUi } from '#lib/workout-ui.ts';
 const executablePath = process.env.PW_EXECUTABLE_PATH || chromium.executablePath();
 if ((!existsSync(BUILD_ENTRY) || !existsSync(executablePath)) && process.env.CI)
 	throw new Error('Build and Chromium required');
